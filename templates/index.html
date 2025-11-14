@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Streaming Agent</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-video"></i>
+                    <h1>AI Video Streaming Agent</h1>
+                </div>
+                <div class="status-indicator">
+                    <span id="connection-status" class="status-dot offline"></span>
+                    <span id="status-text">Offline</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Hierarchical Stream Controls -->
+            <div class="left-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-stream"></i> Stream Sources</h3>
+                </div>
+                <div class="stream-tree" id="streamTree">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <!-- Center Panel - Video Stream -->
+            <div class="center-panel">
+                <div class="stream-container">
+                    <div class="stream-header">
+                        <h3><i class="fas fa-play-circle"></i> Live Stream</h3>
+                        <div class="stream-controls">
+                            <button id="startBtn" class="btn btn-success">
+                                <i class="fas fa-play"></i> Start
+                            </button>
+                            <button id="stopBtn" class="btn btn-danger" disabled>
+                                <i class="fas fa-stop"></i> Stop
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="stream-display" id="streamDisplay">
+                        <div class="stream-placeholder">
+                            <i class="fas fa-video-slash"></i>
+                            <p>No active stream</p>
+                            <small>Select a source and click Start to begin streaming</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stream-info" id="streamInfo">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>FPS:</label>
+                                <span id="fps">--</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Resolution:</label>
+                                <span id="resolution">--</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Bitrate:</label>
+                                <span id="bitrate">--</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Objects:</label>
+                                <span id="objects">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - AI Chat -->
+            <div class="right-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-robot"></i> AI Assistant</h3>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai-message">
+                            <div class="message-content">
+                                <i class="fas fa-robot"></i>
+                                <p>Hello! I'm your AI assistant. I can help you with streaming, video processing, and technical questions. How can I assist you today?</p>
+                            </div>
+                            <div class="message-time">Just now</div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <div class="input-group">
+                            <input type="text" id="chatInput" placeholder="Ask me anything about streaming..." maxlength="500">
+                            <button id="sendBtn" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <i class="fas fa-robot"></i> AI is typing...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
