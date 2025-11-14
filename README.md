@@ -47,7 +47,7 @@ A professional Flask-based web application for AI-powered video streaming with r
    ```
 
 4. **Access the application**
-   - Open your browser to: `http://localhost:5000`
+   - Open your browser to: `http://localhost:6005`
 
 ## Usage
 
@@ -138,7 +138,7 @@ Customize the appearance by modifying `static/css/style.css`.
 ## Troubleshooting
 
 ### Common Issues
-1. **Port 5000 in use**: Change the port in `app.py` and `start_app.py`
+1. **Port 6005 in use**: Change the port in `app.py` and `start_app.py`
 2. **Dependencies missing**: Run `pip install -r requirements.txt`
 3. **OpenAI API errors**: Check API key and internet connection
 

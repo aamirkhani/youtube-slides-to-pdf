@@ -29,14 +29,14 @@ def check_dependencies():
 def start_application():
     """Start the Flask application"""
     print("🚀 Starting AI Video Streaming Agent...")
-    print("📡 Server will be available at: http://localhost:5000")
+    print("📡 Server will be available at: http://localhost:6005")
     print("🔧 Press Ctrl+C to stop the server")
     print("=" * 60)
     
     try:
         # Import and run the app
         from app import app, socketio
-        socketio.run(app, debug=False, host='0.0.0.0', port=5000, allow_unsafe_werkzeug=True)
+        socketio.run(app, debug=False, host='0.0.0.0', port=6005, allow_unsafe_werkzeug=True)
     except KeyboardInterrupt:
         print("\n🛑 Server stopped by user")
     except Exception as e:
@@ -44,7 +44,7 @@ def start_application():
         print("🔧 Trying alternative startup method...")
         try:
             from app import app
-            app.run(debug=False, host='0.0.0.0', port=5000)
+            app.run(debug=False, host='0.0.0.0', port=6005)
         except Exception as e2:
             print(f"❌ Alternative startup failed: {e2}")
 
