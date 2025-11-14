@@ -43,6 +43,12 @@ class StreamingApp {
         this.elements.chatInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.sendMessage();
         });
+        
+        // Search functionality
+        const searchInput = document.getElementById('streamSearch');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => this.filterStreamTree(e.target.value));
+        }
     }
     
     updateConnectionStatus(connected) {
@@ -332,6 +338,37 @@ class StreamingApp {
         
         messagesContainer.appendChild(messageDiv);
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    filterStreamTree(searchTerm) {
+        const tree = this.elements.streamTree;
+        const items = tree.querySelectorAll('.stream-item, .subcategory-header, .category-header');
+        
+        if (!searchTerm.trim()) {
+            // Show all items if search is empty
+            items.forEach(item => {
+                item.style.display = '';
+                const parent = item.closest('.tree-category, .subcategory');
+                if (parent) parent.style.display = '';
+            });
+            return;
+        }
+        
+        const searchLower = searchTerm.toLowerCase();
+        
+        items.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            const matches = text.includes(searchLower);
+            
+            if (matches) {
+                item.style.display = '';
+                // Show parent containers
+                const parent = item.closest('.tree-category, .subcategory');
+                if (parent) parent.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
     }
 }
 
