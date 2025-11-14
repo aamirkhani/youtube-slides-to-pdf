@@ -1,16 +1,16 @@
-// AI Video Streaming Agent - JavaScript Application
+// AI Video Streaming Agent - JavaScript Application (No SocketIO)
 
 class StreamingApp {
     constructor() {
-        this.socket = io();
         this.selectedStream = null;
         this.isStreaming = false;
         this.streamingItems = {};
+        this.streamInterval = null;
         
         this.initializeElements();
         this.setupEventListeners();
         this.loadStreamingItems();
-        this.connectSocket();
+        this.updateConnectionStatus(true); // Set as online since we don't need SocketIO
     }
     
     initializeElements() {
@@ -43,30 +43,6 @@ class StreamingApp {
         this.elements.chatInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.sendMessage();
         });
-        
-        // Auto-resize chat input
-        this.elements.chatInput.addEventListener('input', (e) => {
-            e.target.style.height = 'auto';
-            e.target.style.height = e.target.scrollHeight + 'px';
-        });
-    }
-    
-    connectSocket() {
-        this.socket.on('connect', () => {
-            this.updateConnectionStatus(true);
-        });
-        
-        this.socket.on('disconnect', () => {
-            this.updateConnectionStatus(false);
-        });
-        
-        this.socket.on('stream_status', (data) => {
-            this.handleStreamStatus(data);
-        });
-        
-        this.socket.on('stream_data', (data) => {
-            this.handleStreamData(data);
-        });
     }
     
     updateConnectionStatus(connected) {
@@ -75,10 +51,10 @@ class StreamingApp {
         
         if (connected) {
             statusDot.className = 'status-dot online';
-            statusText.textContent = 'Connected';
+            statusText.textContent = 'Online';
         } else {
             statusDot.className = 'status-dot offline';
-            statusText.textContent = 'Disconnected';
+            statusText.textContent = 'Offline';
         }
     }
     
@@ -207,13 +183,13 @@ class StreamingApp {
                     <i class="fas fa-broadcast-tower"></i> LIVE STREAM ACTIVE
                 </div>
                 <div>Source: ${this.selectedStream}</div>
-                <div>Status: Initializing...</div>
+                <div>Status: Streaming...</div>
                 <div id="streamLog" style="margin-top: 1rem; font-size: 0.9rem;"></div>
             </div>
         `;
         
-        // Emit start stream event
-        this.socket.emit('start_stream', { item: this.selectedStream });
+        // Start simulated streaming data
+        this.startStreamSimulation();
         
         this.addChatMessage('ai', `Started streaming: ${this.selectedStream}`);
     }
@@ -222,6 +198,12 @@ class StreamingApp {
         this.isStreaming = false;
         this.elements.startBtn.disabled = false;
         this.elements.stopBtn.disabled = true;
+        
+        // Stop simulation
+        if (this.streamInterval) {
+            clearInterval(this.streamInterval);
+            this.streamInterval = null;
+        }
         
         // Reset display
         this.elements.streamDisplay.innerHTML = `
@@ -238,14 +220,31 @@ class StreamingApp {
         this.elements.bitrate.textContent = '--';
         this.elements.objects.textContent = '--';
         
-        // Emit stop stream event
-        this.socket.emit('stop_stream');
-        
         this.addChatMessage('ai', 'Stream stopped.');
     }
     
-    handleStreamStatus(data) {
-        console.log('Stream status:', data);
+    startStreamSimulation() {
+        let frameCount = 0;
+        
+        this.streamInterval = setInterval(() => {
+            if (!this.isStreaming) return;
+            
+            // Generate simulated stream data
+            const data = {
+                frame_id: frameCount++,
+                timestamp: new Date().toISOString(),
+                fps: 30,
+                resolution: '1920x1080',
+                bitrate: `${Math.floor(Math.random() * 6000) + 2000} kbps`,
+                ai_analysis: {
+                    objects_detected: Math.floor(Math.random() * 15),
+                    confidence_score: (Math.random() * 0.3 + 0.7).toFixed(3)
+                },
+                processing_time: `${Math.floor(Math.random() * 40) + 10} ms`
+            };
+            
+            this.handleStreamData(data);
+        }, 1000); // Update every second
     }
     
     handleStreamData(data) {
