@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-YouTube Downloader Helper Utility
+YouTube Downloader Helper Utility v1.1
 Consolidated utility for searching and downloading YouTube videos using RapidAPI
+Auto-commits enabled for all changes
 """
 
 import requests
