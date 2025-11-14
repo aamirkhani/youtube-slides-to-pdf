@@ -36,11 +36,17 @@ def start_application():
     try:
         # Import and run the app
         from app import app, socketio
-        socketio.run(app, debug=False, host='0.0.0.0', port=5000)
+        socketio.run(app, debug=False, host='0.0.0.0', port=5000, allow_unsafe_werkzeug=True)
     except KeyboardInterrupt:
         print("\n🛑 Server stopped by user")
     except Exception as e:
         print(f"❌ Error starting server: {e}")
+        print("🔧 Trying alternative startup method...")
+        try:
+            from app import app
+            app.run(debug=False, host='0.0.0.0', port=5000)
+        except Exception as e2:
+            print(f"❌ Alternative startup failed: {e2}")
 
 if __name__ == "__main__":
     print("🎬 AI Video Streaming Agent - Startup")
