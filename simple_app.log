@@ -1,0 +1,12 @@
+🎬 AI Video Streaming Agent - Simple Version
+📡 Starting on http://localhost:6005
+ * Serving Flask app 'simple_app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:6005
+ * Running on http://172.24.130.196:6005
+Press CTRL+C to quit
+172.24.130.196 - - [14/Nov/2025 15:20:35] "GET /socket.io/?EIO=4&transport=polling&t=Pg4gx1A HTTP/1.1" 404 -
+172.24.128.1 - - [14/Nov/2025 15:20:36] "GET /socket.io/?EIO=4&transport=polling&t=Pg4gxGK HTTP/1.1" 404 -
+172.24.128.1 - - [14/Nov/2025 15:20:36] "GET /socket.io/?EIO=4&transport=polling&t=Pg4gxKM HTTP/1.1" 404 -
