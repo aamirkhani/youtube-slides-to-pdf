@@ -1,0 +1,188 @@
+{
+  "title": "\ud83c\udfaf Vision Transformers Slide Extraction Report",
+  "metadata": {
+    "extraction_time": "2025-11-20T16:59:47.513439",
+    "video_path": "downloads/Vision Transformers Explained | The ViT Paper.mp4",
+    "slides": [
+      {
+        "id": "slide_001_0.5s",
+        "filename": "slide_001_0.5s.jpg",
+        "timestamp": 0.5,
+        "slide_number": 1,
+        "raw_path": "SLIDES_v2/raw/slide_001_0.5s.jpg",
+        "processed_path": "SLIDES_v2/processed/slide_001_0.5s_enhanced.jpg",
+        "thumbnail_path": "SLIDES_v2/thumbnails/slide_001_0.5s_thumb.jpg",
+        "analysis": {
+          "estimated_text_regions": 0,
+          "dominant_hue": 50,
+          "complexity_score": 0.001,
+          "brightness": 242.5,
+          "contrast": 49.6
+        },
+        "file_size": 14202
+      },
+      {
+        "id": "slide_002_6.5s",
+        "filename": "slide_002_6.5s.jpg",
+        "timestamp": 6.5,
+        "slide_number": 2,
+        "raw_path": "SLIDES_v2/raw/slide_002_6.5s.jpg",
+        "processed_path": "SLIDES_v2/processed/slide_002_6.5s_enhanced.jpg",
+        "thumbnail_path": "SLIDES_v2/thumbnails/slide_002_6.5s_thumb.jpg",
+        "analysis": {
+          "estimated_text_regions": 0,
+          "dominant_hue": 50,
+          "complexity_score": 0.0,
+          "brightness": 254.0,
+          "contrast": 0.0
+        },
+        "file_size": 4354
+      },
+      {
+        "id": "slide_003_7.0s",
+        "filename": "slide_003_7.0s.jpg",
+        "timestamp": 7.0,
+        "slide_number": 3,
+        "raw_path": "SLIDES_v2/raw/slide_003_7.0s.jpg",
+        "processed_path": "SLIDES_v2/processed/slide_003_7.0s_enhanced.jpg",
+        "thumbnail_path": "SLIDES_v2/thumbnails/slide_003_7.0s_thumb.jpg",
+        "analysis": {
+          "estimated_text_regions": 1,
+          "dominant_hue": 50,
+          "complexity_score": 0.004,
+          "brightness": 253.8,
+          "contrast": 5.2
+        },
+        "file_size": 5360
+      },
+      {
+        "id": "slide_004_54.5s",
+        "filename": "slide_004_54.5s.jpg",
+        "timestamp": 54.5,
+        "slide_number": 4,
+        "raw_path": "SLIDES_v2/raw/slide_004_54.5s.jpg",
+        "processed_path": "SLIDES_v2/processed/slide_004_54.5s_enhanced.jpg",
+        "thumbnail_path": "SLIDES_v2/thumbnails/slide_004_54.5s_thumb.jpg",
+        "analysis": {
+          "estimated_text_regions": 8,
+          "dominant_hue": 50,
+          "complexity_score": 0.098,
+          "brightness": 247.4,
+          "contrast": 30.7
+        },
+        "file_size": 20496
+      },
+      {
+        "id": "slide_005_55.0s",
+        "filename": "slide_005_55.0s.jpg",
+        "timestamp": 55.0,
+        "slide_number": 5,
+        "raw_path": "SLIDES_v2/raw/slide_005_55.0s.jpg",
+        "processed_path": "SLIDES_v2/processed/slide_005_55.0s_enhanced.jpg",
+        "thumbnail_path": "SLIDES_v2/thumbnails/slide_005_55.0s_thumb.jpg",
+        "analysis": {
+          "estimated_text_regions": 0,
+          "dominant_hue": 50,
+          "complexity_score": 0.0,
+          "brightness": 254.0,
+          "contrast": 0.1
+        },
+        "file_size": 4678
+      },
+      {
+        "id": "slide_006_133.5s",
+        "filename": "slide_006_133.5s.jpg",
+        "timestamp": 133.5,
+        "slide_number": 6,
+        "raw_path": "SLIDES_v2/raw/slide_006_133.5s.jpg",
+        "processed_path": "SLIDES_v2/processed/slide_006_133.5s_enhanced.jpg",
+        "thumbnail_path": "SLIDES_v2/thumbnails/slide_006_133.5s_thumb.jpg",
+        "analysis": {
+          "estimated_text_regions": 6,
+          "dominant_hue": 50,
+          "complexity_score": 0.063,
+          "brightness": 251.1,
+          "contrast": 23.2
+        },
+        "file_size": 12683
+      },
+      {
+        "id": "slide_007_134.0s",
+        "filename": "slide_007_134.0s.jpg",
+        "timestamp": 134.0,
+        "slide_number": 7,
+        "raw_path": "SLIDES_v2/raw/slide_007_134.0s.jpg",
+        "processed_path": "SLIDES_v2/processed/slide_007_134.0s_enhanced.jpg",
+        "thumbnail_path": "SLIDES_v2/thumbnails/slide_007_134.0s_thumb.jpg",
+        "analysis": {
+          "estimated_text_regions": 0,
+          "dominant_hue": 50,
+          "complexity_score": 0.001,
+          "brightness": 254.0,
+          "contrast": 2.1
+        },
+        "file_size": 4571
+      },
+      {
+        "id": "slide_008_210.0s",
+        "filename": "slide_008_210.0s.jpg",
+        "timestamp": 210.0,
+        "slide_number": 8,
+        "raw_path": "SLIDES_v2/raw/slide_008_210.0s.jpg",
+        "processed_path": "SLIDES_v2/processed/slide_008_210.0s_enhanced.jpg",
+        "thumbnail_path": "SLIDES_v2/thumbnails/slide_008_210.0s_thumb.jpg",
+        "analysis": {
+          "estimated_text_regions": 0,
+          "dominant_hue": 50,
+          "complexity_score": 0.0,
+          "brightness": 254.0,
+          "contrast": 0.1
+        },
+        "file_size": 4981
+      }
+    ],
+    "analytics": {
+      "total_slides": 8,
+      "avg_slide_duration": 27.4375,
+      "complexity_distribution": [
+        0.001,
+        0.0,
+        0.004,
+        0.098,
+        0.0,
+        0.063,
+        0.001,
+        0.0
+      ],
+      "brightness_trend": [
+        242.5,
+        254.0,
+        253.8,
+        247.4,
+        254.0,
+        251.1,
+        254.0,
+        254.0
+      ],
+      "slide_timeline": [
+        0.5,
+        6.5,
+        7.0,
+        54.5,
+        55.0,
+        133.5,
+        134.0,
+        210.0
+      ]
+    }
+  },
+  "extraction_method": "AI-Powered Multi-Feature Analysis",
+  "features": [
+    "\ud83e\udde0 Advanced similarity detection",
+    "\u2728 Automatic slide enhancement",
+    "\ud83c\udfa8 Smart thumbnail generation",
+    "\ud83d\udcca Content analysis and metrics",
+    "\ud83c\udf10 Interactive HTML viewer",
+    "\ud83d\udcc8 Analytics dashboard"
+  ]
+}
